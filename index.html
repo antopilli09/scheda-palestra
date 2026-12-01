@@ -3,49 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Scheda</title>
-<meta name="theme-color" content="#111214">
+<title>Eat. Train. Repeat</title>
+<meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scheda">
+<meta name="apple-mobile-web-app-title" content="ETR">
 <link rel="apple-touch-icon" id="ati" href="">
+<script>document.documentElement.dataset.t=localStorage.getItem("tema")||"dark"</script>
 <style>
+:root{--bg:#0b0c0e;--card:#15171b;--card2:#1f2227;--tx:#f4f6f8;--mut:#8d95a3;--ac:#a3e635;--on:#0b0c0e;--acs:rgba(163,230,53,.14);--bd:#2b2f36;--sh:0 6px 18px rgba(0,0,0,.35)}
+[data-t=light]{--bg:#f3f5f0;--card:#fff;--card2:#eef1ea;--tx:#15171a;--mut:#6b7280;--ac:#65a30d;--on:#fff;--acs:rgba(101,163,13,.14);--bd:#d9ddd3;--sh:0 4px 14px rgba(0,0,0,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#111214;color:#eee;font:17px -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 12px 220px}
-.tabs{position:sticky;top:0;background:#111214;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 0;z-index:5}
-.tabs button{padding:14px 0;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#24262b;color:#aaa}
-.tabs button.on{background:#ff6b2c;color:#fff}
-h1{font-size:19px;margin:6px 2px 12px}
-.card{background:#1b1d21;border-radius:16px;padding:14px;margin-bottom:14px}
-.card h2{font-size:18px;margin:0 0 4px}
-.note{color:#9aa;font-size:14px;margin:2px 0}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.meta span{background:#2a2d33;border-radius:8px;padding:4px 9px;font-size:14px}
-.row{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px;border-radius:12px;background:#22252a}
-.row.done{background:#17361f}
-.row .lb{flex:1;font-size:14px;color:#bbb;min-width:0}
-.row .lb small{display:block;color:#7c8;font-size:12px}
-.chk{width:56px;height:56px;border-radius:14px;border:2px solid #555;background:#111214;color:#fff;font-size:28px;flex:none}
-.row.done .chk{background:#2fb344;border-color:#2fb344}
-.row input{width:70px;height:56px;border-radius:12px;border:1px solid #444;background:#111214;color:#fff;font-size:20px;text-align:center}
-.row input::placeholder{color:#666}
-.hold{height:56px;padding:0 14px;border-radius:14px;border:0;background:#ff6b2c;color:#fff;font-weight:700;font-size:16px;flex:none}
-.row.done .hold{background:#2fb344}
-.new{width:100%;padding:18px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#7a1f1f;color:#fff}
-#timer{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:2px solid #ff6b2c;padding:10px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;display:none;z-index:9}
-#timer .lab{color:#aaa;font-size:14px}
-#timer .t{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px -apple-system,system-ui,sans-serif;padding-bottom:calc(260px + env(safe-area-inset-bottom));transition:background .3s}
+button{font-family:inherit}
+.hd{background:#0b0c0e;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.hd b{font-size:20px;letter-spacing:-.3px}.hd b i{color:#a3e635;font-style:normal}
+.hd button{width:44px;height:44px;border-radius:50%;border:0;background:#1f2227;font-size:20px;color:#fff}
+.v{padding:0 12px;animation:up .3s both}
+.tabs{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 0;z-index:5}
+.tabs button{padding:14px 0;font-size:17px;font-weight:800;border:0;border-radius:14px;background:var(--card);color:var(--mut);box-shadow:var(--sh);transition:.2s}
+.tabs button.on{background:var(--ac);color:var(--on);transform:translateY(-1px)}
+h1{font-size:20px;margin:6px 2px 12px;letter-spacing:-.3px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);animation:up .35s both}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h2{font-size:18px;margin:0;line-height:1.25;font-weight:700}
+.big{font-size:30px;font-weight:800;color:var(--ac);line-height:1;white-space:nowrap}
+.note{color:var(--mut);font-size:14px;margin:6px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.meta span{background:var(--card2);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600}
+.meta b{font-size:17px;font-weight:800}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px;border-radius:18px;background:var(--card2);transition:background .25s}
+.row.done{background:var(--acs)}
+.row .lb{flex:1;font-size:16px;font-weight:700;min-width:0}
+.row .lb small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.chk{width:58px;height:58px;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:transparent;font-size:30px;font-weight:800;flex:none;transition:.2s}
+.row.done .chk{background:var(--ac);border-color:var(--ac);color:var(--on);transform:scale(1.05)}
+.row input{width:72px;height:58px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:23px;font-weight:800;text-align:center}
+.row input::placeholder{color:var(--mut);font-weight:500;font-size:16px}
+.hold{height:58px;padding:0 16px;border-radius:16px;border:0;background:var(--ac);color:var(--on);font-weight:800;font-size:17px;flex:none}
+.row.done .hold{opacity:.55}
+.new{width:100%;padding:18px;font-size:18px;font-weight:800;border:0;border-radius:18px;background:#b42318;color:#fff;box-shadow:var(--sh)}
+#timer{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:#0b0c0e;color:#fff;border-top:2px solid #a3e635;border-radius:22px 22px 0 0;padding:10px 12px;text-align:center;display:none;z-index:9;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+#timer .lab{color:#9aa1ad;font-size:14px}
+#timer .t{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;color:#a3e635}
 #timer .b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-#timer button{height:56px;border:0;border-radius:14px;background:#2a2d33;color:#fff;font-size:18px;font-weight:700}
-#timer button.sk{background:#ff6b2c}
+#timer button{height:56px;border:0;border-radius:16px;background:#262a31;color:#fff;font-size:18px;font-weight:700}
+#timer button.sk{background:#a3e635;color:#0b0c0e}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{height:62px;border:0;background:none;color:var(--mut);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.2s}
+nav button.on{color:var(--ac)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.flash{animation:fl .4s 6}
-@keyframes fl{50%{background:#ff6b2c}}
+@keyframes fl{50%{background:var(--ac)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+/* dieta */
+.now{background:linear-gradient(135deg,var(--ac),#65a30d);color:var(--on);border-radius:22px;padding:18px;margin:10px 0 14px;box-shadow:var(--sh);animation:up .35s both}
+.now small{font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.5px}
+.now .nm{font-size:30px;font-weight:800;margin:2px 0;letter-spacing:-.5px}
+.now .pr{height:10px;border-radius:5px;background:rgba(0,0,0,.2);margin-top:12px;overflow:hidden}
+.now .pr i{display:block;height:100%;background:var(--on);border-radius:5px;transition:width .4s}
+.now .todo{margin-top:10px;font-size:14px;font-weight:700}
+.mh{display:flex;align-items:center;gap:12px}
+.mh .tm{font-size:22px;font-weight:800;color:var(--ac);min-width:62px}
+.mh .nm{flex:1;font-size:18px;font-weight:700}.mh .nm small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.mh .chk{width:50px;height:50px}
+.mh .chk.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.cur{outline:2px solid var(--ac)}
+.mb{margin-top:10px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;margin-top:6px;border-radius:14px;background:var(--card2);font-size:16px;font-weight:600}
+.it.tap{border:1px dashed var(--bd)}
+.it em{color:var(--mut);font-size:13px;font-style:normal;font-weight:500}
+.it i{color:var(--ac);font-style:normal}
+.pk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pk button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 11px;font-size:14px;font-weight:600}
+.pk button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.opt{border:2px solid var(--bd);border-radius:16px;padding:10px;margin-top:8px;opacity:.6;transition:.2s}
+.opt.sel{border-color:var(--ac);opacity:1}
+.opt>b{font-size:15px}
+.notes{padding-left:18px;margin:6px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="tabs" id="tabs"></div>
-<div id="main"></div>
+<div class="hd"><b>Eat<i>.</i> Train<i>.</i> Repeat<i>.</i></b><button id="th" onclick="theme()"></button></div>
+
+<div class="v" id="vT"><div class="tabs" id="tabs"></div><div id="main"></div></div>
+<div class="v" id="vD" style="display:none"></div>
+
 <div id="timer">
   <div class="lab" id="tl"></div>
   <div class="t" id="tt">0:00</div>
@@ -56,9 +100,17 @@ body.flash{animation:fl .4s 6}
     <button class="sk" onclick="stopT(false)">Salta</button>
   </div>
 </div>
+
+<nav>
+  <button id="nT" onclick="tab('T')"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Allenamento</button>
+  <button id="nD" onclick="tab('D')"><svg viewBox="0 0 24 24"><path d="M12 8c-3-3-8 0-7 5 1 4 4 7 7 6 3 1 6-2 7-6 1-5-4-8-7-5zM12 8c0-2 1-4 3-5"/></svg>Dieta</button>
+</nav>
+
 <script>
-// Rest in secondi; lo/hi intervalli -> valore più basso. arms = no rest tra le braccia. hold = plank (secondi).
+/* ============ ALLENAMENTO ============ */
+// Rest in secondi; intervalli -> valore più basso. arms = no rest tra le braccia. hold = tenuta/timer (secondi).
 const E=(n,s,r,g,rest,o={})=>({n,s,r,g,rest,...o});
+const CARDIO=E("Cardio 15 minuti",1,"","",0,{hold:900,nokg:1,lab:["15 minuti"]});
 const DAYS=[
 {t:"Petto – Spalle – Bicipiti",e:[
 E("Spinte con manubri su panca piana",3,"6+","6-10",120),
@@ -69,7 +121,7 @@ E("Alzate laterali con manubri",3,"12+","12-20",90),
 E("Curl con bilanciere",2,"10+","10-15",120),
 E("Curl con manubri a martello, alternato, in piedi",2,"10+","10-15",120,{note:"2 secondi di fermo in massimo accorciamento"}),
 E("Curl Bayesian",2,"12+","12-20",60,{arms:1,note:"Curl singolo al cavo, schiena contro il pacco pesi. Rest: 1-1,5 min tra le serie"}),
-E("Crunch al cavo",3,"12+","12-20",60)]},
+E("Crunch al cavo",3,"12+","12-20",60),CARDIO]},
 {t:"Schiena – Tricipiti",e:[
 E("Trazioni presa supina",3,"MAX","",120,{lab:["senza elastico","con elastico","con elastico"]}),
 E("Rematore con manubrio singolo",3,"8+","8-12",90,{arms:1,note:"Rest 1,5 min tra le serie"}),
@@ -79,7 +131,7 @@ E("Hyperextension",2,"10+","10-15",90),
 E("French press con manubri",2,"10+","10-15",90),
 E("Push down con barra o triangolo",2,"12+","12-20",90),
 E("Push down singolo con maniglia",2,"12+","12-20",30,{arms:1}),
-E("Plank",3,"","",0,{hold:60,note:"3 tenute da 1 minuto; se le chiudi, aggiungi 5 kg per volta"})]},
+E("Plank",3,"","",0,{hold:60,note:"3 tenute da 1 minuto; se le chiudi, aggiungi 5 kg per volta"}),CARDIO]},
 {t:"Gambe + Bicipiti",e:[
 E("Squat al multipower oppure Hack squat",2,"8+","8-12",120),
 E("Pressa",2,"8+","8-12",120),
@@ -89,7 +141,7 @@ E("Stacchi rumeni con manubri",3,"8+","8-12",120),
 E("Leg curl",3,"10+","10-15",120),
 E("Interno coscia",2,"12+","12-20",90),
 E("Curl con manubri, non alternato, da seduto",3,"10+","10-15",120),
-E("Curl con corda o vulken al cavo",2,"12+","12-20",90)]},
+E("Curl con corda o vulken al cavo",2,"12+","12-20",90),CARDIO]},
 {t:"Petto – Dorso – Spalle – Tricipiti",e:[
 E("Spinte con manubri su panca inclinata 30°",3,"6+","6-10",120),
 E("Spinte su panca inclinata 45° al multipower",3,"8+","8-12",120),
@@ -99,7 +151,7 @@ E("Shoulder press",3,"8+","8-12",120),
 E("Alzate laterali singole al cavo",2,"12+","12-20",45,{arms:1,note:"Rest 45-60 s tra le serie"}),
 E("Katana extension con vulken",3,"10+","10-15",120),
 E("Push down con corda o vulken",2,"12+","12-20",90),
-E("Plank",3,"","",0,{hold:90,note:"3 tenute da 1 minuto e mezzo; se le chiudi, aggiungi 5 kg per volta"})]}
+E("Plank",3,"","",0,{hold:90,note:"3 tenute da 1 minuto e mezzo; se le chiudi, aggiungi 5 kg per volta"}),CARDIO]}
 ];
 const $=s=>document.querySelector(s);
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -108,15 +160,15 @@ const save=()=>localStorage.setItem("scheda",JSON.stringify(D));
 
 function render(){
   $("#tabs").innerHTML=DAYS.map((d,i)=>`<button class="${i==D.day?'on':''}" onclick="D.day=${i};save();render()">Giorno ${i+1}</button>`).join("");
-  let h=`<h1>Giorno ${D.day+1}: ${DAYS[D.day].t}</h1>`;
+  let h=`<h1>${DAYS[D.day].t}</h1>`;
   DAYS[D.day].e.forEach((x,ei)=>{
-    h+=`<div class="card"><h2>${ei+1}. ${x.n}</h2>${x.note?`<div class="note">${x.note}</div>`:""}
-    <div class="meta"><span>${x.s}×${x.hold?fmt(x.hold):x.r}</span>${x.g?`<span>Range ${x.g}</span>`:""}${x.arms?`<span>No rest tra le braccia</span>`:""}${x.hold?"":`<span>Rec. ${fmt(x.rest)}</span>`}</div>`;
+    h+=`<div class="card"><div class="ch"><h2>${ei+1}. ${x.n}</h2><div class="big">${x.s}×${x.hold?fmt(x.hold):x.r}</div></div>${x.note?`<div class="note">${x.note}</div>`:""}
+    <div class="meta">${x.g?`<span>Range <b>${x.g}</b></span>`:""}${x.arms?`<span>No rest tra le braccia</span>`:""}${x.hold?"":`<span>Rec. <b>${fmt(x.rest)}</b></span>`}</div>`;
     for(let s=0;s<x.s;s++)for(const a of x.arms?["SX","DX"]:[""]){
       const k=`${D.day}.${ei}.${s}.${a}`,c=D.cur[k]||{},l=D.last[k];
       const lb=`Serie ${s+1}${a?" · "+a:""}${x.lab?`<small>${x.lab[s]}</small>`:""}${l?`<small>ultima: ${l.kg||"–"} kg × ${x.hold?"":(l.reps||"–")}</small>`:""}`;
       h+=`<div class="row ${c.done?"done":""}" data-k="${k}"><div class="lb">${lb}</div>
-      <input inputmode="decimal" placeholder="${l?.kg||"kg"}" value="${c.kg||""}" oninput="inp('${k}','kg',this.value)">
+      ${x.nokg?"":`<input inputmode="decimal" placeholder="${l?.kg||"kg"}" value="${c.kg||""}" oninput="inp('${k}','kg',this.value)">`}
       ${x.hold?`<button class="hold" onclick="hold('${k}',${x.hold},'${x.n}')">▶ ${fmt(x.hold)}</button>`
         :`<input inputmode="numeric" placeholder="${l?.reps||"rip"}" value="${c.reps||""}" oninput="inp('${k}','reps',this.value)">
       <button class="chk" onclick="chk('${k}',${ei})">✓</button>`}</div>`;
@@ -177,8 +229,99 @@ function alarm(){
 // Wake Lock: va richiesto dopo un tocco e ripreso quando si torna sulla pagina
 let wl;
 async function wake(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request("screen")}catch(e){}}
-document.addEventListener("visibilitychange",()=>document.visibilityState=="visible"&&wake());
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"){wake();if(M.tab=="D")renderD()}});
 document.addEventListener("click",wake,{once:true});
+
+/* ============ DIETA ============ */
+const SUBS={
+cp:["Pasta/riso/farro/orzo/quinoa/cous cous 80 g","Gallette/pane azzimo/wasa 80 g","Pane fresco 100 g","Patate 350 g","Gnocchi 200 g","Piadina 80-100 g"],
+cc:["Pasta/riso/cereali 40 g","Gallette/wasa/grissini/crostini 40 g","Pane fresco 50 g","Patate 200 g","Legumi cotti 150 g","Mais 150-200 g","Farina/pangrattato 40 g"],
+pp:["Pollo/tacchino/carne 150 g","2 uova","Pesce 150-200 g","Salmone affumicato 80 g","Tonno al naturale 100 g","Salumi magri 80 g","Ricotta 80 g","Fiocchi di latte 150 g","Mozzarella light 100-125 g","Formaggio stagionato 40 g","Legumi cotti 150 g"],
+pc:["Pollo/tacchino/carne 200 g","3 uova","Pesce 200-250 g","Salmone affumicato 100 g","Tonno al naturale 150 g","Salumi magri 100 g","Ricotta 100 g","Fiocchi di latte 200 g","Mozzarella light 100-125 g","Formaggio stagionato 50 g"],
+f:["Olio EVO 10 g","Pesto 15 g","Formaggio grattugiato 20 g","Avocado 40 g"]};
+// item = [testo, categoria sostituzioni]; "v" = verdure libere
+const LUNCH=[
+[["Pasta 80 g","cp"],["2 uova","pp"],["Carciofi e cipolla","v"],["Pesto 15 g","f"]],
+[["Patate 350 g (alt. farro 80 g)","cp"],["Tonno al naturale 100 g","pp"],["Pomodorini, zucchine, cipolla","v"],["Olio 10 g","f"]],
+[["Pasta 80 g","cp"],["Lenticchie cotte 150 g","pp"],["Minestrone","v"],["Olio 10 g","f"]],
+[["Riso 80 g","cp"],["Salmone affumicato 80 g","pp"],["Rucola","v"],["Avocado 40 g","f"]],
+[["Pasta 80 g","cp"],["Frutti di mare 150-200 g","pp"],["Pomodorini e zucchine","v"],["Olio 10 g","f"]],
+[["Patate 350 g","cp"],["Pollo allo spiedo 1 porzione","pp"],["Insalata","v"],["Olio 10 g","f"]],
+[["Gnocchi 200 g","cp"],["Mozzarella light 100-125 g","pp"],["Zucca","v"],["Olio 10 g","f"]]];
+const DINNER=[
+[["Pane 50 g","cc"],["Carne magra 200 g","pc"],["Insalata","v"],["Olio 10 g","f"]],
+[["Patate 200 g","cc"],["Petto di pollo 200 g","pc"],["Peperoni","v"],["Olio 10 g","f"]],
+[["Pane 50 g","cc"],["Hamburger pollo/tacchino 200 g","pc"],["Broccoli","v"],["Olio 10 g","f"]],
+[["Piselli 150 g","cc"],["Petto pollo/tacchino 200 g","pc"],["Funghi","v"],["Olio 10 g","f"]],
+[["Pane 50 g","cc"],["Carne magra 200 g","pc"],["Rucola, fagiolini, pomodoro","v"],["Olio 10 g","f"]],
+[["Pane 50 g","cc"],["3 uova","pc"],["Spinaci","v"],["Formaggio grattugiato 20 g","f"]],
+[["Patate 200 g","cc"],["Hamburger di manzo 200 g","pc"],["Insalata","v"],["Olio 10 g","f"]]];
+const BA=["2 uova","Avocado 40 g","Philadelphia light 20-25 g","Pane fresco 50 g","Frutta 150-200 g"];
+const BB=["Yogurt greco 0% 150 g","Cioccolato bianco 15-20 g","Farina di cocco 10 g","Cereali 30 g","Frutta 150-200 g"];
+const SNACK=[["Pane fresco 50 g"],["Salumi magri 40 g"],["Philadelphia light 15-20 g"]];
+const NOTES=["1 pasto libero a settimana (pranzo o cena)","Lo spuntino si può spostare: basta mangiarlo entro fine giornata","Pesare gli alimenti a crudo","Bere 2-2,5 L d'acqua al giorno","Pesata ogni 2 settimane, il venerdì, appena sveglio"];
+const wd=()=>(new Date().getDay()+6)%7; // 0 = lunedì
+const meals=i=>[
+ {id:"b",t:"09:30",n:"Colazione",ic:"☕"},
+ {id:"p",t:"12:45",n:"Pranzo",ic:"🍝",items:[...LUNCH[i],["Omega 3 · 1 perla"],["Creatina · 5 g"]]},
+ {id:"s",t:[0,1,3,4].includes(i)?"17:30":"16:30",n:"Spuntino",ic:"🥪",items:SNACK,sub:[0,1,3,4].includes(i)?"prima della palestra delle 19":"entro fine giornata"},
+ {id:"c",t:"21:00",n:"Cena",ic:"🌙",items:[...DINNER[i],["Omega 3 · 1 perla"]]}];
+const mins=t=>{const[h,m]=t.split(":");return h*60+ +m};
+const dkey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let M;try{M=JSON.parse(localStorage.getItem("dieta"))||{}}catch(e){M={}}
+M.days??={};
+const saveM=()=>localStorage.setItem("dieta",JSON.stringify(M));
+const rec=()=>M.days[dkey()]??={done:{},sub:{},bk:""};
+let OP={},PK=null;
+
+function renderD(){
+  const ms=meals(wd()),r=rec(),n=new Date(),now=n.getHours()*60+n.getMinutes();
+  let cur=null;for(const m of ms)if(mins(m.t)<=now)cur=m;
+  const nd=ms.filter(m=>r.done[m.id]).length;
+  const todo=ms.filter(m=>!r.done[m.id]&&mins(m.t)<=now&&m!==cur);
+  let h=`<div class="now"><small>${cur?"Adesso":"Prossimo"} · ${n.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</small>
+    <div class="nm">${(cur||ms[0]).ic} ${(cur||ms[0]).n} ${(cur||ms[0]).t}${cur&&r.done[cur.id]?" ✓":""}</div>
+    <div style="font-weight:700">${nd}/4 pasti fatti${nd==4?" 🎉":""}</div><div class="pr"><i style="width:${nd*25}%"></i></div>
+    ${todo.length?`<div class="todo">Ancora da fare: ${todo.map(m=>m.n).join(", ")}</div>`:""}</div>`;
+  for(const m of ms){
+    const d=r.done[m.id],open=m.id in OP?OP[m.id]:(m===cur&&!d);
+    let body="";
+    if(open){
+      if(m.id=="b")body=[["A","Avocado toast",BA],["B","Yogurt",BB]].map(([k,t,it])=>`<div class="opt ${r.bk==k?"sel":""}" onclick="bk('${k}')"><b>${k} · ${t}</b>${it.map(i=>`<div class="it">${i}</div>`).join("")}</div>`).join("");
+      else body=m.items.map((it,j)=>{
+        const k=m.id+"."+j,txt=r.sub[k]||it[0],can=it[1]&&it[1]!="v";
+        return `<div class="it ${can?"tap":""}" ${can?`onclick="pk('${k}')"`:""}><span>${txt}${r.sub[k]?" <i>↔</i>":""}</span>${it[1]=="v"?"<em>libere</em>":""}${can?"<em>⇄</em>":""}</div>`+
+          (PK==k?`<div class="pk">${SUBS[it[1]].map((a,x)=>`<button class="${a==txt?"on":""}" onclick="sub('${k}',${x})">${a}</button>`).join("")}${r.sub[k]?`<button onclick="sub('${k}',-1)">↺ originale</button>`:""}</div>`:"");
+      }).join("");
+    }
+    h+=`<div class="card ${m===cur?"cur":""}"><div class="mh" onclick="op('${m.id}',${!open})"><div class="tm">${m.t}</div><div class="nm">${m.ic} ${m.n}${m.sub?`<small>${m.sub}</small>`:""}</div><button class="chk ${d?"on":""}" onclick="event.stopPropagation();mk('${m.id}')">✓</button></div>${open?`<div class="mb">${body}</div>`:""}</div>`;
+  }
+  h+=`<div class="card"><h2>Note</h2><ul class="notes">${NOTES.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  $("#vD").innerHTML=h;
+}
+const op=(id,v)=>{OP[id]=v;renderD()};
+const mk=id=>{const r=rec();r.done[id]=!r.done[id];saveM();renderD()};
+const bk=k=>{const r=rec();r.bk=k;saveM();renderD()};
+const pk=k=>{PK=PK==k?null:k;renderD()};
+function sub(k,x){
+  const [id,j]=k.split("."),it=meals(wd()).find(m=>m.id==id).items[j],r=rec();
+  if(x<0)delete r.sub[k];else r.sub[k]=SUBS[it[1]][x];
+  PK=null;saveM();renderD();
+}
+
+/* ============ TAB / TEMA ============ */
+function tab(t){
+  M.tab=t;saveM();
+  $("#vT").style.display=t=="T"?"":"none";$("#vD").style.display=t=="D"?"":"none";
+  $("#nT").classList.toggle("on",t=="T");$("#nD").classList.toggle("on",t=="D");
+  if(t=="D")renderD();
+}
+function theme(){
+  const t=document.documentElement.dataset.t=="dark"?"light":"dark";
+  document.documentElement.dataset.t=t;localStorage.setItem("tema",t);$("#th").textContent=t=="dark"?"☀":"☾";
+}
+$("#th").textContent=document.documentElement.dataset.t=="dark"?"☀":"☾";
+setInterval(()=>{if(M.tab=="D"&&document.visibilityState=="visible")renderD()},60000);
 
 // Icona e manifest generati a runtime per restare in un solo file
 (()=>{
@@ -187,10 +330,11 @@ document.addEventListener("click",wake,{once:true});
   g.translate(90,90);g.rotate(Math.PI/4); // 45° verso il basso a destra
   [[-50,-4,100,8],[-62,-26,16,52],[46,-26,16,52],[-76,-16,14,32],[62,-16,14,32]].forEach(r=>g.fillRect(...r)); // barra, dischi grandi, dischi piccoli
   const ic=c.toDataURL();$("#ati").href=ic;
-  const m={name:"Scheda Palestra",short_name:"Scheda",display:"standalone",background_color:"#111214",theme_color:"#111214",start_url:location.href,icons:[{src:ic,sizes:"180x180",type:"image/png"}]};
+  const m={name:"Eat. Train. Repeat",short_name:"ETR",display:"standalone",background_color:"#0b0c0e",theme_color:"#0b0c0e",start_url:location.href,icons:[{src:ic,sizes:"180x180",type:"image/png"}]};
   const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));document.head.append(l);
 })();
 render();
+tab(M.tab=="D"?"D":"T");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
