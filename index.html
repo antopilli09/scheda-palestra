@@ -93,6 +93,19 @@ body.flash{animation:fl .4s 6}
 .hr .dl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:700;margin-top:2px}
 .hr button{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--tx);font-size:18px}
 .gl{font-size:15px;line-height:1.5}.gl b{font-size:19px}
+/* coach */
+.fab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:11;height:52px;padding:0 18px;border-radius:26px;border:0;background:var(--ac);color:var(--on);font-weight:800;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:bottom .2s}
+body.tr .fab{bottom:calc(280px + env(safe-area-inset-bottom))}
+#ch{position:fixed;left:0;right:0;top:0;height:100%;z-index:30;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.chh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:19px}
+.chh button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--tx);font-size:18px;margin-left:6px}
+#cm{flex:1;overflow:auto;padding:6px 12px}
+.bb{max-width:85%;padding:10px 14px;border-radius:18px;margin:6px 0;white-space:pre-wrap;line-height:1.4;font-size:16px;animation:up .2s both}
+.bb.u{margin-left:auto;background:var(--ac);color:var(--on);border-bottom-right-radius:6px;font-weight:600}
+.bb.a{background:var(--card);box-shadow:var(--sh);border-bottom-left-radius:6px}
+.chf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)}
+.chf input{flex:1;min-width:0;height:52px;border-radius:26px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:17px;padding:0 18px}
+.chf button{width:52px;height:52px;border-radius:50%;border:0;background:var(--ac);color:var(--on);font-size:20px;font-weight:800}
 .notes{padding-left:18px;margin:6px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
 </style>
 </head>
@@ -121,7 +134,15 @@ body.flash{animation:fl .4s 6}
   <button id="nP" onclick="tab('P')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10a4 4 0 0 1 8 0M12 10l2-2"/></svg>Peso</button>
 </nav>
 
+<button class="fab" id="cb" onclick="coach(1)">💬 Coach</button>
+<div id="ch">
+  <div class="chh"><b>💬 Coach</b><span><button onclick="cclear()">🗑</button><button onclick="coach(0)">✕</button></span></div>
+  <div id="cm"></div>
+  <div class="chf"><input id="ci" maxlength="500" placeholder="Chiedi al coach…" enterkeyhint="send" onkeydown="if(event.key=='Enter')csend()"><button id="cs" onclick="csend()">➤</button></div>
+</div>
+
 <script>
+const WORKER_URL = "https://etr-coach.apsoftwarehouse.workers.dev";
 /* ============ ALLENAMENTO ============ */
 // Rest in secondi; intervalli -> valore più basso. arms = no rest tra le braccia. hold = tenuta/timer (secondi).
 const E=(n,s,r,g,rest,o={})=>({n,s,r,g,rest,...o});
@@ -215,7 +236,7 @@ let T=null,iv;
 function startT(sec,label,onEnd){
   stopT(false);
   T={end:Date.now()+sec*1000,label,onEnd,paused:false};
-  $("#tl").textContent=label;$("#timer").style.display="block";$("#pb").textContent="Pausa";
+  $("#tl").textContent=label;$("#timer").style.display="block";document.body.classList.add("tr");$("#pb").textContent="Pausa";
   iv=setInterval(tick,200);tick();
 }
 function left(){return T.paused?T.ms:T.end-Date.now()}
@@ -230,7 +251,7 @@ function pause(){
   if(T.paused){T.end=Date.now()+T.ms;T.paused=false;$("#pb").textContent="Pausa"}
   else{T.ms=T.end-Date.now();T.paused=true;$("#pb").textContent="Riprendi"}
 }
-function stopT(){clearInterval(iv);T=null;$("#timer").style.display="none"}
+function stopT(){clearInterval(iv);T=null;$("#timer").style.display="none";document.body.classList.remove("tr")}
 
 let ctx;
 function audio(){try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume()}catch(e){}}
@@ -402,6 +423,54 @@ function renderP(){
       <button onclick="pEdit(${x.id})">✎</button><button onclick="pDel(${x.id})">🗑</button></div>`}).join("")||`<div class="note">Nessuna pesata</div>`}</div>`;
   $("#vP").innerHTML=h;
 }
+
+/* ============ COACH AI ============ */
+let CH;try{CH=JSON.parse(localStorage.getItem("coach"))||[]}catch(e){CH=[]}
+if(!Array.isArray(CH))CH=[];
+const saveC=()=>localStorage.setItem("coach",JSON.stringify(CH.slice(-40)));
+const GG=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+let busy=false;
+function bub(r,c){const d=document.createElement("div");d.className="bb "+r;d.textContent=c;$("#cm").append(d);$("#cm").scrollTop=1e9;return d}
+function coach(open){
+  $("#ch").style.display=open?"flex":"none";$("#cb").style.display=open?"none":"";
+  if(!open)return;
+  $("#cm").innerHTML="";
+  if(!CH.length)bub("a","Ciao! Chiedimi di pasti, sostituzioni e porzioni: rispondo in base al tuo piano.");
+  CH.forEach(m=>bub(m.r=="user"?"u":"a",m.c));
+}
+function cclear(){if(confirm("Cancellare la chat?")){CH=[];saveC();coach(1)}}
+function ctxC(){
+  const i=wd(),ms=meals(i),r=rec(),n=new Date(),now=n.getHours()*60+n.getMinutes();
+  let cur=null;for(const m of ms)if(mins(m.t)<=now)cur=m;
+  return JSON.stringify({
+    oggi:{giorno:GG[i],ora:n.toTimeString().slice(0,5),pasto_adesso:cur?cur.n:"nessuno (prima di colazione)",
+      pasti:ms.map(m=>({nome:m.n,ora:m.t,fatto:!!r.done[m.id],
+        alimenti:m.id=="b"?{scelta:r.bk||"non ancora scelta",A_avocado_toast:BA,B_yogurt:BB}:m.items.map((it,j)=>r.sub[m.id+"."+j]||it[0])}))},
+    piano_settimanale:{pranzi:LUNCH.map((d,j)=>({giorno:GG[j],alimenti:d.map(x=>x[0])})),cene:DINNER.map((d,j)=>({giorno:GG[j],alimenti:d.map(x=>x[0])})),
+      spuntino:SNACK.map(x=>x[0]),supplementi:"Pranzo: Omega 3 1 perla + Creatina 5 g. Cena: Omega 3 1 perla."},
+    sostituzioni:{carboidrati_pranzo:SUBS.cp,carboidrati_cena:SUBS.cc,proteine_pranzo:SUBS.pp,proteine_cena:SUBS.pc,grassi:SUBS.f,verdure:"libere, nessuna pesata"},
+    note:NOTES});
+}
+async function csend(){
+  if(busy)return;
+  const inp=$("#ci"),q=inp.value.trim().slice(0,500);if(!q)return;
+  if(!navigator.onLine)return void bub("a","Il coach funziona solo con internet");
+  if(!WORKER_URL)return void bub("a","WORKER_URL non impostato nel codice dell'app");
+  inp.value="";CH.push({r:"user",c:q});bub("u",q);busy=true;const w=bub("a","…");
+  try{
+    const msgs=CH.slice(-10).map(m=>({role:m.r,content:m.c}));while(msgs.length&&msgs[0].role!="user")msgs.shift();
+    const res=await fetch(WORKER_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs,context:ctxC()})});
+    const j=await res.json();
+    if(!res.ok||!j.reply)throw new Error(j.error||res.status);
+    w.textContent=j.reply;CH.push({r:"assistant",c:j.reply});
+  }catch(e){
+    CH.pop(); // la domanda senza risposta non va nello storico
+    w.textContent=navigator.onLine?"Errore del coach: "+e.message:"Il coach funziona solo con internet";
+  }
+  busy=false;saveC();$("#cm").scrollTop=1e9;
+}
+// iOS non rimpicciolisce la pagina con la tastiera: segui il viewport visibile
+if(window.visualViewport){const f=()=>{const c=$("#ch"),v=visualViewport;c.style.height=v.height+"px";c.style.top=v.offsetTop+"px"};visualViewport.addEventListener("resize",f);visualViewport.addEventListener("scroll",f)}
 
 /* ============ TAB / TEMA ============ */
 function tab(t){
