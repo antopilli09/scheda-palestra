@@ -1,4 +1,4 @@
-const C="scheda-v8";
+const C="scheda-v9";
 const FILES=["./index.html","./dieta.js"];
 // reload: salta la cache HTTP, così la versione nuova è davvero nuova
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
